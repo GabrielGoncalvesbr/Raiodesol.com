@@ -1,5 +1,3 @@
-// Projeto acadêmico: alterações ficam na memória da página.
-// Esta conta fictícia é recriada com os dados abaixo a cada carregamento.
 const usuarios = [{
   nome: 'Cliente Teste',
   email: 'clienteteste@gmail.com',
@@ -18,8 +16,6 @@ let retornoLogin = 'perfil';
 function selecionar(seletor) {
   return document.querySelector(seletor);
 }
-
-// NAVEGAÇÃO ENTRE AS TELAS
 function fecharMenu() {
   selecionar('#navigation').classList.remove('open');
   selecionar('.menu-button').setAttribute('aria-expanded', 'false');
@@ -28,7 +24,6 @@ function fecharMenu() {
 function mostrarTela(moverFoco = true) {
   const telas = ['inicio', 'cadastro', 'sitio', 'login', 'recuperar', 'perfil', 'historico', 'disponibilidade', 'aluguel-dados', 'aluguel-revisao', 'aluguel-confirmacao', 'aluguel-detalhe', 'pagamento', 'pagamento-resultado', 'admin', 'admin-pedidos', 'admin-agenda', 'admin-adicionais', 'admin-disponibilidade'];
   let tela = location.hash.replace('#', '').split('/')[0] || 'inicio';
-  // Mantém links antigos funcionando, mas o histórico agora fica dentro do perfil.
   if (tela === 'historico') { location.hash = '#perfil/alugueis'; return; }
   if (tela === 'conteudo') {
     selecionar('#conteudo').focus();
@@ -87,8 +82,6 @@ function mostrarAviso(texto) {
   clearTimeout(tempoAviso);
   tempoAviso = setTimeout(function () { selecionar('#toast').hidden = true; }, 5500);
 }
-
-// VALIDAÇÃO DE IDADE, SENHA E CPF
 function maiorDeIdade(nascimento, hoje = new Date()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(nascimento)) return false;
   const partes = nascimento.split('-').map(Number);
@@ -111,7 +104,6 @@ function regrasSenha(senha) {
 }
 function cpfValido(cpf) {
   if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
-  // Calcula os dois dígitos verificadores do CPF.
   for (let tamanho = 9; tamanho <= 10; tamanho++) {
     let soma = 0;
     for (let i = 0; i < tamanho; i++) soma += Number(cpf[i]) * (tamanho + 1 - i);
@@ -145,8 +137,6 @@ function mostrarErros(erros) {
   const primeiro = Object.keys(erros)[0];
   if (primeiro) selecionar('#' + primeiro).focus();
 }
-
-// MÁSCARAS DOS CAMPOS E EXIBIÇÃO DA SENHA
 selecionar('#cpf').addEventListener('input', function () {
   this.value = this.value.replace(/\D/g, '').slice(0, 11)
     .replace(/^(\d{3})(\d)/, '$1.$2')
@@ -177,8 +167,6 @@ function atualizarRegrasSenha() {
   });
 }
 selecionar('#password').addEventListener('input', atualizarRegrasSenha);
-
-// CADASTRO DE DEMONSTRAÇÃO: GUARDA OS DADOS EM UM ARRAY
 selecionar('#register-form').addEventListener('submit', function (evento) {
   evento.preventDefault();
   const mensagem = selecionar('#register-message');
@@ -213,8 +201,6 @@ selecionar('#register-form').addEventListener('submit', function (evento) {
   selecionar('#login-message').classList.add('success');
   location.hash = '#login';
 });
-
-// LOGIN: COMPARA O E-MAIL E A SENHA COM O ARRAY DE CADASTROS
 function atualizarConta() {
   const conectado = usuarioLogado !== null;
   selecionar('#nav-login').hidden = conectado;
@@ -254,14 +240,9 @@ selecionar('#logout').addEventListener('click', function () {
   mostrarTela();
   mostrarAviso('Você saiu da conta. Até logo!');
 });
-
-// PERFIL, RECUPERAÇÃO E ALUGUEL — Dados na memória do navegador, sem servidor.
-// A recuperação mostra um código de teste; nenhum e-mail é enviado.
 let recuperacao = null;
 let rascunhoAluguel = null;
 const alugueis = [];
-// Valor fictício em centavos, definido ANTES da solicitação.
-// A área administrativa altera a diária para novas seleções de datas.
 const configuracaoAluguel = { diariaCentavos: 50000, fimSemanaCentavos: null, feriadoCentavos: null, datas: {}, pessoaCentavos: 0, limpezaCentavos: 0, saidaEstendidaPercentual: 0 };
 function formatarValor(centavos) {
   return (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -297,18 +278,14 @@ function calcularPreco(inicio, fim, pessoas = 1, limpeza = false, saidaEstendida
 function textoPreco(preco) {
   return (preco.diariaCentavos === null ? 'Diárias conforme as datas' : formatarValor(preco.diariaCentavos) + ' por dia') + ' · Total: ' + formatarValor(preco.totalCentavos);
 }
-// Datas civis ao meio-dia evitam deslocamentos de fuso ao somar dias.
 function deslocarDia(texto, quantidade) {
   const data = lerData(texto);
   data.setDate(data.getDate() + quantidade);
   return dataISO(data);
 }
-// Calendário federal: nove datas fixas e Paixão de Cristo (Páscoa menos dois dias).
-// Fonte: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026
 function nomeFeriado(texto) {
   const fixos = { '01-01': 'Confraternização Universal', '04-21': 'Tiradentes', '05-01': 'Dia do Trabalho', '09-07': 'Independência do Brasil', '10-12': 'Nossa Senhora Aparecida', '11-02': 'Finados', '11-15': 'Proclamação da República', '11-20': 'Consciência Negra', '12-25': 'Natal' };
   if (fixos[texto.slice(5)]) return fixos[texto.slice(5)];
-  // Cálculo da Páscoa no calendário gregoriano (Meeus/Jones/Butcher).
   const ano = Number(texto.slice(0, 4));
   const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
   const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
@@ -339,8 +316,6 @@ const hojeAgenda = new Date();
 hojeAgenda.setHours(12, 0, 0, 0);
 let mesAgenda = new Date(hojeAgenda.getFullYear(), hojeAgenda.getMonth(), 1, 12);
 const limiteAgenda = new Date(hojeAgenda.getFullYear(), hojeAgenda.getMonth() + 12, 0, 12);
-
-// Dias fictícios apenas para demonstrar os estados do calendário.
 const diasExemplo = [
   dataISO(new Date(hojeAgenda.getFullYear(), hojeAgenda.getMonth() + 1, 10, 12)),
   dataISO(new Date(hojeAgenda.getFullYear(), hojeAgenda.getMonth() + 1, 11, 12)),
@@ -372,8 +347,6 @@ function preencherDetalhes(id, pares) {
     lista.append(grupo);
   });
 }
-
-// RECUPERAÇÃO: E-MAIL → CÓDIGO → NOVA SENHA
 function etapaRecuperacao(etapa) {
   selecionar('#recovery-email-form').hidden = etapa !== 1;
   selecionar('#recovery-code-form').hidden = etapa !== 2;
@@ -471,7 +444,7 @@ selecionar('#recovery-password-form').addEventListener('submit', function (event
   if (!usuario) { limparRecuperacao(); return; }
   usuario.senha = senha;
   selecionar('#login-email').value = usuario.email;
-  limparRecuperacao(); // O código é de uso único.
+  limparRecuperacao();
   usuarioLogado = null;
   atualizarConta();
   retornoLogin = 'perfil';
@@ -479,8 +452,6 @@ selecionar('#recovery-password-form').addEventListener('submit', function (event
   selecionar('#login-message').classList.add('success');
   location.hash = '#login';
 });
-
-// PERFIL: NUNCA COPIAMOS CPF OU E-MAIL DOS CAMPOS PARA O CADASTRO.
 function preencherPerfil() {
   selecionar('#profile-name').value = usuarioLogado.nome;
   selecionar('#profile-phone').value = usuarioLogado.telefone;
@@ -532,8 +503,6 @@ selecionar('#profile-password-form').addEventListener('submit', function (evento
   this.reset();
   exibirMensagem('profile-password-message', 'Senha atualizada com sucesso.', true);
 });
-
-// DATAS DO ALUGUEL: primeiro e último dia são incluídos.
 function dataISO(data) {
   return data.getFullYear() + '-' + String(data.getMonth() + 1).padStart(2, '0') + '-' + String(data.getDate()).padStart(2, '0');
 }
@@ -673,8 +642,6 @@ selecionar('#dates-form').addEventListener('submit', function (evento) {
     location.hash = '#login';
   } else location.hash = '#aluguel-dados';
 });
-
-// DETALHES → REVISÃO → ENVIO, SEM COBRANÇA OU APROVAÇÃO AUTOMÁTICA.
 function preencherFormularioAluguel() {
   const detalhes = rascunhoAluguel.detalhes;
   selecionar('#rental-name').value = usuarioLogado.nome;
@@ -788,18 +755,16 @@ selecionar('#review-form').addEventListener('submit', function (evento) {
     id: 'RS-' + String(proximoProtocolo++).padStart(4, '0'),
     inicio: rascunhoAluguel.inicio, fim: rascunhoAluguel.fim,
     detalhes: { ...rascunhoAluguel.detalhes },
-    preco: { ...rascunhoAluguel.preco }, // Guarda o preço que o cliente viu antes de enviar.
+    preco: { ...rascunhoAluguel.preco },
     status: 'pendente', criadoEm: new Date().toLocaleString('pt-BR')
   };
   alugueis.push(aluguel);
   ultimoAluguel = aluguel.id;
-  rascunhoAluguel = null; // Impede duplicar o pedido com um segundo clique.
+  rascunhoAluguel = null;
   selecionar('#dates-form').reset();
   selecionar('#rental-form').reset();
   location.hash = '#aluguel-confirmacao';
 });
-
-// HISTÓRICO E DETALHES: EXIBE SOMENTE PEDIDOS DO CLIENTE ATUAL.
 function meusAlugueis() {
   return usuarioLogado ? alugueis.filter(function (aluguel) {
     return aluguel.detalhes.email === usuarioLogado.email;
@@ -874,8 +839,6 @@ selecionar('#confirm-cancellation').addEventListener('click', function () {
   selecionar('#cancel-dialog').close();
   cancelamentoSelecionado = null;
 });
-
-// PREPARAÇÃO DAS TELAS E CONTROLE DA NAVEGAÇÃO
 function limparSessao() {
   rascunhoAluguel = null;
   ultimoAluguel = null;
@@ -944,8 +907,6 @@ function prepararTela(tela) {
   }
   return true;
 }
-
-// ADMINISTRAÇÃO DEMONSTRATIVA — permissões e dados somente nesta página.
 const bloqueiosAgenda = [];
 const notificacoes = [];
 function ehAdministrador() {
@@ -1010,7 +971,6 @@ function renderizarPedidosAdmin() {
   selecionar('#admin-decision-form').reset();
   exibirMensagem('admin-decision-message', '');
 }
-// Toda alteração verifica o papel novamente, além da proteção das telas.
 function decidirPedido(id, decisao, motivo) {
   if (!ehAdministrador()) return 'Acesso exclusivo do administrador.';
   const pedido = alugueis.find(function (a) { return a.id === id; });
@@ -1170,7 +1130,6 @@ function prepararAdministracao(tela) {
     });
   }
 }
-// Adicionais são cobrados uma única vez por aluguel.
 selecionar('#admin-fees-form').addEventListener('submit', function (evento) {
   evento.preventDefault();
   if (!ehAdministrador()) return;
@@ -1241,6 +1200,5 @@ selecionar('#payment-form').addEventListener('submit', function (evento) {
 selecionar('#payment-failure').addEventListener('click', function () {
   exibirMensagem('payment-message', 'Pagamento não concluído na simulação. Confira a forma escolhida e tente novamente.');
 });
-// Inicializa depois que todas as variáveis e eventos estão prontos.
 mostrarTela(false);
 atualizarConta();

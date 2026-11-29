@@ -1,4 +1,4 @@
-/* Aparência do site: cores, layout, formulários e adaptação ao celular. */
+
 
 :root {
   --green:#233e32;
@@ -1224,7 +1224,7 @@ main:focus {
   }
 }
 
-/* Área do cliente, recuperação e solicitações de aluguel. */
+
 .panel {
   background: #fff;
   border: 1px solid var(--line);
@@ -1430,7 +1430,7 @@ textarea { resize: vertical; }
   .booking-layout .actions, .review-layout .actions { align-items: stretch; flex-direction: column; }
 }
 
-/* Administração: mesmos componentes e cores da área do cliente. */
+
 .admin-tabs { display: flex; flex-wrap: wrap; position: static; gap: 10px; padding: 20px 0 0; background: none; box-shadow: none; border: 0; }
 nav.admin-tabs > a:not(.button) { padding: 12px 18px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
 nav.admin-tabs > a[aria-current="page"]:not(.button) { background: var(--green); color: white; }
@@ -1449,7 +1449,7 @@ nav.admin-tabs > a[aria-current="page"]:not(.button) { background: var(--green);
   nav.admin-tabs > a:not(.button) { flex: 1; text-align: center; padding: 10px; }
 }
 
-/* Preços por data e dias reservados à limpeza. */
+
 .calendar-day { min-height: 62px; }
 .day-price { display: block; font-size: 10px; line-height: 1.2; margin-top: 4px; font-weight: 400; }
 .calendar-day.cleaning { background: #fff1cf; color: #73571a; opacity: 1; border-color: #e9d397; }

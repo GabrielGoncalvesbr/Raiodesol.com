@@ -1,5 +1,3 @@
-// Testes de desenvolvimento, opcionais. Não são necessários para abrir o site.
-// Execute com Node.js: node tests/sprint2.test.cjs
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
