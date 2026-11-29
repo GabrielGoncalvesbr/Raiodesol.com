@@ -31,7 +31,7 @@ function ambiente() {
     window: { addEventListener() {}, scrollTo() {} },
     location: { hash: '#inicio' }, crypto: webcrypto, setTimeout: () => 1, clearTimeout() {}
   });
-  for (const arquivo of ['script.js']) {
+  for (const arquivo of ['js/main.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', arquivo), 'utf8'), contexto);
   }
   function executar(codigo) { return vm.runInContext(codigo, contexto); }

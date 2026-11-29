@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#233e32">
     <meta name="description" content="Conheça o Sítio Raio de Sol em Salesópolis: piscina, churrasqueira e natureza para momentos especiais.">
     <title>Sítio Raio de Sol · Salesópolis</title>
-    <link rel="stylesheet" href="style.css">
-    <script defer src="script.js">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/main.js">
     </script>
   </head>
   <body>
@@ -42,7 +42,7 @@
     <p class="preview-notice">Projeto acadêmico: use dados fictícios. Alterações, novos cadastros e reservas se apagam ao recarregar; a conta de teste volta aos dados iniciais. Não há envio de e-mail nem cobrança.</p>
     <section data-view="inicio">
       <div class="hero">
-        <img class="hero-image" src="assets/piscina.jpg" alt="Piscina do sítio com vista para as montanhas e a natureza de Salesópolis" fetchpriority="high">
+        <img class="hero-image" src="assets/img/piscina.jpg" alt="Piscina do sítio com vista para as montanhas e a natureza de Salesópolis" fetchpriority="high">
         <div class="container hero-content">
           <span class="eyebrow light">NATUREZA, DESCANSO E BONS MOMENTOS</span>
           <h1>Seu lugar ao sol.<br>Seu tempo de paz.</h1>
@@ -72,7 +72,7 @@
       </div>
       <div class="feature-grid">
         <a class="photo-card" href="#sitio">
-          <img src="assets/churrasqueira.jpg" alt="Churrasqueiras de tijolos e mesas na área coberta" loading="lazy">
+          <img src="assets/img/churrasqueira.jpg" alt="Churrasqueiras de tijolos e mesas na área coberta" loading="lazy">
           <div>
             <span>À MESA, JUNTOS</span>
             <h3>Encontros com sabor de casa</h3>
@@ -80,7 +80,7 @@
           </div>
         </a>
         <a class="photo-card" href="#sitio">
-          <img src="assets/area-verde.jpg" alt="Gramado amplo cercado por árvores" loading="lazy">
+          <img src="assets/img/area-verde.jpg" alt="Gramado amplo cercado por árvores" loading="lazy">
           <div>
             <span>PERTINHO DA NATUREZA</span>
             <h3>Espaço para desacelerar</h3>
@@ -88,7 +88,7 @@
           </div>
         </a>
         <a class="photo-card" href="#sitio">
-          <img src="assets/playground.jpg" alt="Playground de madeira com balanços e escorregador" loading="lazy">
+          <img src="assets/img/playground.jpg" alt="Playground de madeira com balanços e escorregador" loading="lazy">
           <div>
             <span>ALEGRIA AO AR LIVRE</span>
             <h3>Pequenos grandes momentos</h3>
@@ -117,23 +117,23 @@
   </div>
   <div class="gallery container">
     <figure class="gallery-main">
-      <img src="assets/piscina-casa.jpg" alt="Vista da piscina e das construções do sítio">
+      <img src="assets/img/piscina-casa.jpg" alt="Vista da piscina e das construções do sítio">
       <figcaption>Piscina e espaço de convivência</figcaption>
     </figure>
     <figure>
-      <img src="assets/churrasqueira.jpg" alt="Área coberta com churrasqueira e mesas">
+      <img src="assets/img/churrasqueira.jpg" alt="Área coberta com churrasqueira e mesas">
       <figcaption>Churrasqueira</figcaption>
     </figure>
     <figure>
-      <img src="assets/area-verde.jpg" alt="Área verde e paisagem do sítio">
+      <img src="assets/img/area-verde.jpg" alt="Área verde e paisagem do sítio">
       <figcaption>Natureza ao redor</figcaption>
     </figure>
     <figure>
-      <img src="assets/playground.jpg" alt="Playground no gramado">
+      <img src="assets/img/playground.jpg" alt="Playground no gramado">
       <figcaption>Playground</figcaption>
     </figure>
     <figure>
-      <img src="assets/piscina.jpg" alt="Piscina ao ar livre com vista para montanhas">
+      <img src="assets/img/piscina.jpg" alt="Piscina ao ar livre com vista para montanhas">
       <figcaption>Piscina ao ar livre</figcaption>
     </figure>
   </div>
@@ -193,7 +193,7 @@
 <section data-view="cadastro" hidden>
   <div class="auth-layout container">
     <aside class="auth-image register-image">
-      <img src="assets/area-verde.jpg" alt="Gramado e árvores do Sítio Raio de Sol">
+      <img src="assets/img/area-verde.jpg" alt="Gramado e árvores do Sítio Raio de Sol">
       <div>
         <span class="eyebrow light">SEU PRÓXIMO BOM MOMENTO</span>
         <h2>Começa com <br>um raio de sol.</h2>
@@ -267,7 +267,7 @@
 <section data-view="login" hidden>
   <div class="auth-layout container login-layout">
     <aside class="auth-image">
-      <img src="assets/piscina-casa.jpg" alt="Piscina e casa do Sítio Raio de Sol">
+      <img src="assets/img/piscina-casa.jpg" alt="Piscina e casa do Sítio Raio de Sol">
       <div>
         <span class="eyebrow light">BOM TER VOCÊ POR AQUI</span>
         <h2>Um lugar para <br>se sentir bem.</h2>
@@ -310,7 +310,7 @@
       <span class="eyebrow light">VOLTE AOS BONS MOMENTOS</span>
       <h2>Um novo acesso.<br>O mesmo lugar ao sol.</h2>
       <p>Recupere sua senha em três passos.</p>
-      <img src="assets/area-verde.jpg" alt="Natureza do Sítio Raio de Sol">
+      <img src="assets/img/area-verde.jpg" alt="Natureza do Sítio Raio de Sol">
     </aside>
     <div class="panel recovery-panel">
       <a class="back-link" href="#login">← Voltar para entrar</a>
@@ -425,7 +425,7 @@
       <p id="rental-message" class="form-message" role="alert" tabindex="-1"></p>
       <div class="actions"><a class="button outline" href="#disponibilidade">← Alterar datas</a><button class="button" type="submit">Revisar solicitação →</button></div>
     </form>
-    <aside class="panel booking-summary"><img class="summary-photo" src="assets/piscina.jpg" alt="Piscina do sítio"><span class="eyebrow">SÍTIO RAIO DE SOL</span><h2>Seu período</h2><p id="rental-period"></p><div class="price-note"><strong id="rental-price"></strong><dl id="rental-costs" class="details-grid" aria-live="polite"></dl><p>Valores fictícios para demonstração. O preço já está definido; a reserva depende da aprovação do responsável.</p></div></aside>
+    <aside class="panel booking-summary"><img class="summary-photo" src="assets/img/piscina.jpg" alt="Piscina do sítio"><span class="eyebrow">SÍTIO RAIO DE SOL</span><h2>Seu período</h2><p id="rental-period"></p><div class="price-note"><strong id="rental-price"></strong><dl id="rental-costs" class="details-grid" aria-live="polite"></dl><p>Valores fictícios para demonstração. O preço já está definido; a reserva depende da aprovação do responsável.</p></div></aside>
   </div>
 </section>
 
